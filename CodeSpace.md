@@ -2,179 +2,141 @@
 
 ## 👨‍🚀 코드 블럭
 <div>
-  <img src="https://github.com/FRONTENDSCHOOL5/final-03-code-space/assets/75787973/f66b89e8-c1b7-4ce0-aca0-7a6cecc69907" alt="코드 블럭" align="left" width="300px" height="700px">
+<div align="center" >
+  <img src="https://github.com/FRONTENDSCHOOL5/final-03-code-space/assets/75787973/f66b89e8-c1b7-4ce0-aca0-7a6cecc69907" alt="코드 블럭" align="center" width="300px" height="700px">
+</div>
+<br/>
   <pre>
-    <code>
-      const URL = 'https://api.mandarin.weniv.co.kr';
-      const reqPath = `/profile/${accountName}/follower?limit=100`;
 
-      async function getFollowData() {
-        try {
-          const response = await axios.get(URL + reqPath, {
-            method: 'get',
-            headers: {
-              // 프로필 정보 요청 (토큰 필요)
-              Authorization: `Bearer ${token}`,
-              'Content-type': 'application/json',
-            },
-          });
+```jsx
+import { Prism as SyntaxHighlighter } from "react-syntax-highlighter";
 
-          setFollowList(response.data);
-        } catch (error) {}
-      }
-
-      return (
-        <>
-          <MainHeader type="profile" />
-          <SFollowerList>
-            {followList.map(follow => {
-              return <FollowListCard key={follow._id} profile={follow} />;
-            })}
-          </SFollowerList>
-          <BottomNav />
-        </>
-      );
-
-      const SFollowerList = styled.div`
-        padding: 20px 16px;
-        color: var(--white);
-        font-family: var(--default-font);
-      `;
-    </code>
-  </pre>
+<SyntaxHighlighter language={language} style={atomDark}>
+  {code}
+</SyntaxHighlighter>;
+```
+</pre>
 </div>
 
 ## 👨‍🚀 댓글 작성 시간
 <div>
-  <img src="https://github.com/FRONTENDSCHOOL5/final-03-code-space/assets/75787973/57fac784-08aa-4490-9382-d9df94cf5f3f" alt="코드 블럭" align="left" width="300px" height="700px">
+<div align="center" >
+  <img src="https://github.com/FRONTENDSCHOOL5/final-03-code-space/assets/75787973/57fac784-08aa-4490-9382-d9df94cf5f3f" alt="코드 블럭" width="300px" height="700px">
+</div>
   <pre>
-    <code>
-      const URL = 'https://api.mandarin.weniv.co.kr';
-      const reqPath = `/profile/${accountName}/follower?limit=100`;
 
-      async function getFollowData() {
-        try {
-          const response = await axios.get(URL + reqPath, {
-            method: 'get',
-            headers: {
-              // 프로필 정보 요청 (토큰 필요)
-              Authorization: `Bearer ${token}`,
-              'Content-type': 'application/json',
-            },
-          });
+   ```jsx
+function elapsedTime(date) {
+  const start = new Date(date);
+  const end = new Date();
 
-          setFollowList(response.data);
-        } catch (error) {}
-      }
+  const diff = (end - start) / 1000;
 
-      return (
-        <>
-          <MainHeader type="profile" />
-          <SFollowerList>
-            {followList.map(follow => {
-              return <FollowListCard key={follow._id} profile={follow} />;
-            })}
-          </SFollowerList>
-          <BottomNav />
-        </>
-      );
+  const times = [
+    { name: '년', milliSeconds: 60 * 60 * 24 * 365 },
+    { name: '개월', milliSeconds: 60 * 60 * 24 * 30 },
+    { name: '일', milliSeconds: 60 * 60 * 24 },
+    { name: '시간', milliSeconds: 60 * 60 },
+    { name: '분', milliSeconds: 60 },
+  ];
 
-      const SFollowerList = styled.div`
-        padding: 20px 16px;
-        color: var(--white);
-        font-family: var(--default-font);
-      `;
-    </code>
+  for (const value of times) {
+    const betweenTime = Math.floor(diff / value.milliSeconds);
+
+    if (betweenTime > 0) {
+      return `${betweenTime}${value.name} 전`;
+    }
+  }
+  return '방금 전';
+}
+
+export default elapsedTime;
+```
   </pre>
 </div>
 
 
-## 👨‍🚀 팔로잉 탭
+## 👨‍🚀 필터링 기능
 <div>
-  <img src="https://github.com/FRONTENDSCHOOL5/final-03-code-space/assets/75787973/3d999b24-207e-4bbe-9d19-8ae93f8600a8" alt="코드 블럭" align="left" width="300px" height="700px">
+<div align="center" >
+  <img src="https://github.com/FRONTENDSCHOOL5/final-03-code-space/assets/75787973/3d999b24-207e-4bbe-9d19-8ae93f8600a8" alt="코드 블럭" width="300px" height="700px">
+  <img src="https://github.com/FRONTENDSCHOOL5/final-03-code-space/assets/102468625/942fefa2-f27a-4273-9748-c302134a2dc0" alt="코드 블럭" width="300px" height="700px">
+</div>
   <pre>
-    <code>
-      const URL = 'https://api.mandarin.weniv.co.kr';
-      const reqPath = `/profile/${accountName}/follower?limit=100`;
 
-      async function getFollowData() {
-        try {
-          const response = await axios.get(URL + reqPath, {
-            method: 'get',
-            headers: {
-              // 프로필 정보 요청 (토큰 필요)
-              Authorization: `Bearer ${token}`,
-              'Content-type': 'application/json',
-            },
-          });
+   ```jsx
+//extractstring 함수
+// 제목, 본문 찾기 함수
+export function extractString(inputString, extractType) {
+  if (inputString === undefined) {
+    return null;
+  }
+  const startIndex = inputString.indexOf(`\\"${extractType}:`);
+  if (startIndex === -1) {
+    return null; // 해당 타입의 문자열이 없으면 null 반환
+  }
 
-          setFollowList(response.data);
-        } catch (error) {}
-      }
+  const endIndex = inputString.indexOf('\\"', startIndex + extractType.length + 3);
+  if (endIndex === -1) {
+    return null; // \\" 다음에 \\" 문자열이 없으면 null 반환
+  }
 
-      return (
-        <>
-          <MainHeader type="profile" />
-          <SFollowerList>
-            {followList.map(follow => {
-              return <FollowListCard key={follow._id} profile={follow} />;
-            })}
-          </SFollowerList>
-          <BottomNav />
-        </>
-      );
+  const extractedString = inputString.substring(startIndex + extractType.length + 3, endIndex);
+  const remainingString = inputString.substring(endIndex + 2);
+  return {
+    extracted: extractedString,
+    remaining: remainingString,
+  };
+}
+//사용코드
+{(tagState === '전체' ? FeedList : tagState === '팔로잉' ? followingFeed : allFeed).map(item => {
+  const extractedData = extractString(item.content, 'title');
+  if (extractedData === null) {
+    return null;
 
-      const SFollowerList = styled.div`
-        padding: 20px 16px;
-        color: var(--white);
-        font-family: var(--default-font);
-      `;
-    </code>
+  const { extracted, remaining } = extractedD
+  const categoryData = extractString(remaining, 'category');
+  if (categoryData === null) {
+    return null;
+
+  const category = categoryData.extrac
+  const codeData = extractString(categoryData.remaining, 'code');
+  if (codeData === null) {
+    return null;
+
+  const contentData = extractString(codeData.remaining, 'content');
+  if (contentData === null) {
+    return null;
+
+  const languageData = extractString(contentData.remaining, 'language');
+  if (languageData === null) {
+    return null;
+
+  if (tagState !== '팔로잉') {
+    if (tagState !== '전체' && tagState !== category) {
+      return null;
+    }
+
+  const title = extracted;
+  const content = contentData.extracted;
+  const language = languageData.extracted;
+  const code = formatCodeSnippet(codeData.extracted);
+
+
+```
   </pre>
 </div>
 
+<details>
+<summary>진짜 핵심기능</summary>
+<div markdown="1">
 
 ## 👨‍🚀 우주인 
 <div>
-  <img src="https://github.com/FRONTENDSCHOOL5/final-03-code-space/assets/75787973/82d98f83-1cc5-4617-a725-2d3b7f4c25bb" alt="코드 블럭" align="left" width="300px" height="700px">
-  <pre>
-    <code>
-      const URL = 'https://api.mandarin.weniv.co.kr';
-      const reqPath = `/profile/${accountName}/follower?limit=100`;
-
-      async function getFollowData() {
-        try {
-          const response = await axios.get(URL + reqPath, {
-            method: 'get',
-            headers: {
-              // 프로필 정보 요청 (토큰 필요)
-              Authorization: `Bearer ${token}`,
-              'Content-type': 'application/json',
-            },
-          });
-
-          setFollowList(response.data);
-        } catch (error) {}
-      }
-
-      return (
-        <>
-          <MainHeader type="profile" />
-          <SFollowerList>
-            {followList.map(follow => {
-              return <FollowListCard key={follow._id} profile={follow} />;
-            })}
-          </SFollowerList>
-          <BottomNav />
-        </>
-      );
-
-      const SFollowerList = styled.div`
-        padding: 20px 16px;
-        color: var(--white);
-        font-family: var(--default-font);
-      `;
-    </code>
-  </pre>
+<div align="center" >
+  <img src="https://github.com/FRONTENDSCHOOL5/final-03-code-space/assets/75787973/82d98f83-1cc5-4617-a725-2d3b7f4c25bb" alt="코드 블럭" align="left" width="500px" height="700px">
+</div>
+</div>
+</details>
 </div>
 
