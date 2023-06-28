@@ -18,6 +18,49 @@ import { Prism as SyntaxHighlighter } from "react-syntax-highlighter";
 </pre>
 </div>
 
+## 👨‍🚀 검색어 저장
+<div>
+<div align="center" >
+  <img src="https://github.com/FRONTENDSCHOOL5/final-03-code-space/assets/102468625/3dec55a8-d5c0-41e0-9892-3540e0d00f22" alt="코드 블럭" align="center" width="300px" height="700px">
+</div>
+<br/>
+  <pre>
+
+```jsx
+  const [searchParams, setSearchParams] = useSearchParams();
+
+  const handleSearch = event => {
+    const searchContent = event.target.value;
+    setSearchContent(searchContent);
+    if (searchContent !== '' || !searchTabToggle) {
+      setResetToggle(true);
+    }
+    
+    const regex = new RegExp(searchContent, 'gi');
+    const results = feedList.filter(
+      post => regex.test(post.title) || regex.test(post.contents) || regex.test(post.code),
+    );
+    setSearchResults(results);
+
+    setSearchParams({ query: searchContent });
+  };
+
+  useEffect(() => {
+    const query = searchParams.get('query');
+
+    if (query) {
+      setSearchContent(query);
+      const regex = new RegExp(query, 'gi');
+      const results = feedList.filter(
+        post => regex.test(post.title) || regex.test(post.contents) || regex.test(post.code),
+      );
+      setSearchResults(results);
+    }
+  }, [feedList, searchParams]);
+```
+</pre>
+</div>
+
 ## 👨‍🚀 댓글 작성 시간
 <div>
 <div align="center" >
