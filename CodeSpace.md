@@ -67,6 +67,9 @@ export default elapsedTime;
    ```jsx
 //extractstring 함수
 // 제목, 본문 찾기 함수
+//content : 
+//"\\\"title:이거 처음 써보는데\\\"\\\"category:자유게시판\\\"\\\"code:let me = \"pig\"\nconsole.log(\"me = \"+ //me)\\\"\\\"content:여기서 코드 작성도 되네요? 우왕\\\"\\\"language:javascript\\\""
+
 export function extractString(inputString, extractType) {
   if (inputString === undefined) {
     return null;
@@ -88,6 +91,12 @@ export function extractString(inputString, extractType) {
     remaining: remainingString,
   };
 }
+
+```
+
+<br/>
+
+```jsx
 //사용코드
 {(tagState === '전체' ? FeedList : tagState === '팔로잉' ? followingFeed : allFeed).map(item => {
   const extractedData = extractString(item.content, 'title');
