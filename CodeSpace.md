@@ -102,29 +102,29 @@ export function extractString(inputString, extractType) {
   const extractedData = extractString(item.content, 'title');
   if (extractedData === null) {
     return null;
-
+  }
   const { extracted, remaining } = extractedD
   const categoryData = extractString(remaining, 'category');
   if (categoryData === null) {
     return null;
-
+  }
   const category = categoryData.extrac
   const codeData = extractString(categoryData.remaining, 'code');
   if (codeData === null) {
     return null;
-
+  }
   const contentData = extractString(codeData.remaining, 'content');
   if (contentData === null) {
     return null;
-
+  }
   const languageData = extractString(contentData.remaining, 'language');
   if (languageData === null) {
     return null;
-
-  if (tagState !== '팔로잉') {
-    if (tagState !== '전체' && tagState !== category) {
-      return null;
-    }
+  }
+  
+  if (tagState !== '전체' && tagState !== '팔로잉' && tagState !== category) {
+    return null;
+  }
 
   const title = extracted;
   const content = contentData.extracted;
